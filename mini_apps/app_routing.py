@@ -3,7 +3,7 @@ from typing import Any
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnableLambda
 from pydantic import BaseModel
-from patterns.chatbot import extract
+from patterns.task3_chatbot import extract
 from patterns.token_tracker import TokenTraker, UsageCallbackHandler
 
 to_text = RunnableLambda(extract)
