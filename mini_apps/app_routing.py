@@ -3,7 +3,7 @@ from typing import Any
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnableLambda
 from pydantic import BaseModel
-from patterns.chatbot import extract
+from patterns.task3_chatbot import extract
 from patterns.token_tracker import TokenTraker, UsageCallbackHandler
 
 to_text = RunnableLambda(extract)
@@ -19,7 +19,7 @@ class TriageDecision(BaseModel):
 
 def run_dental_routing(llm: Any, patient_message: str) -> dict[str, Any]:
     tracker = TokenTraker()
-    callbacks = [UsageCallbackHandler]
+    callbacks = [UsageCallbackHandler(tracker)]
     router_prompt = ChatPromptTemplate.from_template(
         """Clasifica el mensaje del paciente de una clínica dental en una de estas categorías:
         - urgencia_dolor: Dolor agudo, inflamación, flemón, sangrado o diente roto/golpeado.

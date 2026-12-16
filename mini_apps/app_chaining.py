@@ -1,14 +1,14 @@
 from typing import Any
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnableLambda
-from patterns.chatbot import extract
+from patterns.task3_chatbot import extract
 from patterns.token_tracker import TokenTraker, UsageCallbackHandler
 
 to_text = RunnableLambda(extract)
 
 def run_dental_chaining(llm: Any, raw_request: str) -> dict[str, Any]:
     tracker = TokenTraker()
-    callbacks = [UsageCallbackHandler]
+    callbacks = [UsageCallbackHandler(tracker)]
 
     step1_prompt = ChatPromptTemplate.from_template(
         """Extrae la información clave de esta solicitud de cita dental en una ficha breve (en español):
