@@ -4,7 +4,7 @@ import time
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnableLambda
 from pydantic import BaseModel
-from .chatbot import extract
+from .task3_chatbot import extract
 
 to_text = RunnableLambda(extract)
 
